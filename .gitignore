@@ -26,3 +26,8 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+/.agents
+/.gemini
+/.cursor
+AGENTS.md
+GEMINI.md
