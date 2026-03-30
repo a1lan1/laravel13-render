@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: laravel-render-app
+    env: docker
+    plan: free
+    autoDeploy: true
+
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        value:
+
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: laravel-render-db
+          property: connectionString
+
+      - key: QUEUE_CONNECTION
+        value: redis
+      - key: REDIS_CLIENT
+        value: phpredis
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: laravel-render-redis
+          property: connectionString
+
+  - type: redis
+    name: laravel-render-redis
+    plan: free
+    ipAllowList: []
+
+databases:
+  - name: laravel-render-db
+    plan: free
